@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms | Hotel Shiddharth</title>
+  <meta name="description" content="Browse all rooms at Hotel Shiddharth — from cozy single rooms to luxurious suites. Filter by type, price, and rating.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rooms.css">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">Hotel <span>Shiddharth</span></div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar solid" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+      <div class="nav-logo-text">
+        <span class="hotel-name">Hotel Shiddharth</span>
+        <span class="hotel-tagline">Luxury & Comfort</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html" class="active">Rooms</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="login.html" class="nav-cta"><i class="fas fa-user"></i> Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <p class="page-header-tag">Our Accommodations</p>
+      <h1 class="page-header-title">All Rooms & Suites</h1>
+      <p class="page-header-subtitle">Discover the perfect room tailored to your comfort and preferences.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Rooms</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rooms Page -->
+  <main class="rooms-page">
+
+    <!-- Mobile Filter Toggle -->
+    <button class="filter-toggle-btn" id="filterToggleBtn">
+      <i class="fas fa-sliders-h"></i> Filters
+    </button>
+
+    <div class="rooms-layout">
+
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar">
+        <div class="filter-header">
+          <h3><i class="fas fa-filter"></i> Filters</h3>
+          <span class="filter-reset" id="filterReset">Reset All</span>
+        </div>
+
+        <!-- Room Type Filter -->
+        <div class="filter-group">
+          <p class="filter-group-title">Room Type</p>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="single">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Single Room
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="deluxe">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Deluxe Room
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="suite">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Suite
+          </label>
+        </div>
+
+        <!-- Price Range -->
+        <div class="filter-group">
+          <p class="filter-group-title">Max Price Per Night</p>
+          <div class="price-range-labels">
+            <span>₹1,000</span>
+            <span id="priceDisplay">₹15,000</span>
+          </div>
+          <input type="range" id="priceSlider" min="1000" max="15000" step="500" value="15000">
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <p class="filter-group-title">Minimum Rating</p>
+          <div class="star-filter">
+            <i class="fas fa-star star-btn" data-rating="1"></i>
+            <i class="fas fa-star star-btn" data-rating="2"></i>
+            <i class="fas fa-star star-btn" data-rating="3"></i>
+            <i class="fas fa-star star-btn" data-rating="4"></i>
+            <i class="fas fa-star star-btn" data-rating="4.5"></i>
+          </div>
+        </div>
+
+        <!-- Amenities (cosmetic) -->
+        <div class="filter-group">
+          <p class="filter-group-title">Amenities</p>
+          <label class="filter-checkbox">
+            <input type="checkbox">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Free WiFi
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Breakfast Included
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Air Conditioning
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Swimming Pool
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox">
+            <span class="filter-checkbox-box"><i class="fas fa-check"></i></span>
+            Parking
+          </label>
+        </div>
+      </aside>
+
+      <!-- Rooms Grid Area -->
+      <div>
+        <!-- Toolbar -->
+        <div class="rooms-toolbar">
+          <p class="rooms-count">Showing <strong id="roomsCount">6</strong> properties</p>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <div class="rooms-sort">
+              <label>Sort by</label>
+              <select class="sort-select" id="sortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid" title="Grid View">
+                <i class="fas fa-th-large"></i>
+              </button>
+              <button class="view-btn" data-view="list" title="List View">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rooms Grid -->
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:20px">
+          <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+          <div class="nav-logo-text">
+            <span class="hotel-name">Hotel Shiddharth</span>
+            <span class="hotel-tagline">Luxury & Comfort</span>
+          </div>
+        </div>
+        <p>Experience the pinnacle of luxury hospitality at Hotel Shiddharth — where every stay is an unforgettable story.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+          <li><a href="rooms.html"><i class="fas fa-chevron-right"></i>Our Rooms</a></li>
+          <li><a href="booking.html"><i class="fas fa-chevron-right"></i>Booking</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i>Login / Signup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Room Types</h4>
+        <ul class="footer-links">
+          <li><a href="rooms.html?type=single"><i class="fas fa-chevron-right"></i>Single Rooms</a></li>
+          <li><a href="rooms.html?type=deluxe"><i class="fas fa-chevron-right"></i>Deluxe Rooms</a></li>
+          <li><a href="rooms.html?type=suite"><i class="fas fa-chevron-right"></i>Suites</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <p><strong>Address</strong>MG Road, Rajkot, Gujarat 360001</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone"></i></div>
+          <p><strong>Phone</strong>+91 98765 43210</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope"></i></div>
+          <p><strong>Email</strong>stay@hotelshiddharth.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hotel Shiddharth. All rights reserved.</p>
+      <p class="made-by">Made by <span>Dhyan Thakar</span></p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>

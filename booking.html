@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay | Hotel Shiddharth</title>
+  <meta name="description" content="Complete your booking at Hotel Shiddharth. Fill in your details and confirm your luxury stay.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">Hotel <span>Shiddharth</span></div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar solid" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+      <div class="nav-logo-text">
+        <span class="hotel-name">Hotel Shiddharth</span>
+        <span class="hotel-tagline">Luxury & Comfort</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html">Rooms</a></li>
+      <li><a href="booking.html" class="active">Booking</a></li>
+      <li><a href="login.html" class="nav-cta"><i class="fas fa-user"></i> Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <p class="page-header-tag">Reservation</p>
+      <h1 class="page-header-title">Complete Your Booking</h1>
+      <p class="page-header-subtitle">Just a few steps away from your perfect stay.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="rooms.html">Rooms</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Booking</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Page -->
+  <main class="booking-page">
+
+    <!-- Progress Steps -->
+    <div class="booking-steps">
+      <div class="booking-step done">
+        <div class="step-circle"><i class="fas fa-check"></i></div>
+        <span class="step-label">Select Room</span>
+      </div>
+      <div class="booking-step active">
+        <div class="step-circle">2</div>
+        <span class="step-label">Your Details</span>
+      </div>
+      <div class="booking-step">
+        <div class="step-circle">3</div>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="booking-step">
+        <div class="step-circle"><i class="fas fa-check"></i></div>
+        <span class="step-label">Confirmed</span>
+      </div>
+    </div>
+
+    <div class="booking-layout">
+
+      <!-- Form Area -->
+      <div>
+        <!-- Booking Confirmed (hidden initially) -->
+        <div id="bookingConfirmed" class="booking-form-card booking-confirmed hidden">
+          <div class="confirmed-icon"><i class="fas fa-check"></i></div>
+          <h2 class="confirmed-title">Booking Confirmed! 🎉</h2>
+          <p class="confirmed-msg">
+            Thank you for choosing Hotel Shiddharth. Your reservation has been confirmed and a
+            confirmation email is on its way to your inbox. We look forward to hosting you!
+          </p>
+          <div class="booking-ref">
+            <h4>Your Booking Reference</h4>
+            <p class="ref-num" id="bookingRef">HS-XXXX</p>
+          </div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="index.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="rooms.html" class="btn btn-outline btn-lg">
+              <i class="fas fa-bed"></i> Browse More Rooms
+            </a>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <form id="bookingForm">
+          <div class="booking-form-card">
+
+            <!-- Section 1: Guest Info -->
+            <div class="booking-form-section">
+              <h3 class="booking-section-title">
+                <span class="section-num">1</span>
+                Guest Information
+              </h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name *</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="firstName" class="form-input icon-left" placeholder="Enter first name" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name *</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="lastName" class="form-input icon-left" placeholder="Enter last name" required>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address *</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" class="form-input icon-left" placeholder="your@email.com" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number *</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-phone input-icon"></i>
+                    <input type="tel" id="phone" class="form-input icon-left" placeholder="+91 98765 43210" required>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="country">Country</label>
+                  <select id="country" class="form-input">
+                    <option value="india">India</option>
+                    <option value="usa">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="uae">UAE</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="idType">ID Proof Type</label>
+                  <select id="idType" class="form-input">
+                    <option value="">Select ID Type</option>
+                    <option value="aadhaar">Aadhaar Card</option>
+                    <option value="passport">Passport</option>
+                    <option value="driving">Driving Licence</option>
+                    <option value="pan">PAN Card</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Stay Dates -->
+            <div class="booking-form-section">
+              <h3 class="booking-section-title">
+                <span class="section-num">2</span>
+                Stay Details
+              </h3>
+              <div class="date-row">
+                <div class="form-group">
+                  <label for="checkinDate"><i class="fas fa-calendar-check" style="color:var(--accent);margin-right:4px;"></i>Check-In Date *</label>
+                  <input type="date" id="checkinDate" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="checkoutDate"><i class="fas fa-calendar-times" style="color:var(--accent);margin-right:4px;"></i>Check-Out Date *</label>
+                  <input type="date" id="checkoutDate" class="form-input" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="specialRequests">Special Requests (optional)</label>
+                <textarea id="specialRequests" class="form-textarea" placeholder="E.g., early check-in, room on higher floor, anniversary decoration, dietary requirements..."></textarea>
+              </div>
+            </div>
+
+            <!-- Section 3: Payment -->
+            <div class="booking-form-section">
+              <h3 class="booking-section-title">
+                <span class="section-num">3</span>
+                Payment Method
+              </h3>
+
+              <div class="payment-options">
+                <label class="payment-option selected">
+                  <input type="radio" name="payment" value="card" checked>
+                  <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                  <span class="payment-label">Credit / Debit Card</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="upi">
+                  <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+                  <span class="payment-label">UPI Payment</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="netbanking">
+                  <div class="payment-icon"><i class="fas fa-university"></i></div>
+                  <span class="payment-label">Net Banking</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cash">
+                  <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                  <span class="payment-label">Pay at Hotel</span>
+                </label>
+              </div>
+
+              <!-- Disclaimer -->
+              <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;">
+                <i class="fas fa-shield-alt" style="color:var(--accent);margin-top:2px;"></i>
+                <p style="font-size:0.82rem;color:var(--gray-600);line-height:1.6;">
+                  This is a <strong>demo booking system</strong>. No real payment will be processed.
+                  All data is stored locally for demonstration purposes only.
+                </p>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn btn-primary btn-full btn-lg">
+                <i class="fas fa-lock"></i> Confirm Booking
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <!-- Booking Summary -->
+      <aside class="booking-summary">
+        <div class="summary-header">
+          <h3>Your Booking Summary</h3>
+          <p>Review the details of your stay</p>
+        </div>
+
+        <div class="summary-room-card">
+          <div class="summary-room-img">
+            <img id="summaryRoomImg" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=200&q=80" alt="Room">
+          </div>
+          <div>
+            <p class="summary-room-type" id="summaryRoomType">Deluxe Room</p>
+            <p class="summary-room-name" id="summaryRoomName">Deluxe King Room</p>
+            <div class="summary-room-amenities" id="summaryAmenities">
+              <span><i class="fas fa-wifi"></i> WiFi</span>
+              <span><i class="fas fa-coffee"></i> Breakfast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-dates">
+          <div class="summary-date-item">
+            <label>Check-In</label>
+            <p id="summaryCheckin">—</p>
+          </div>
+          <div class="summary-date-item">
+            <label>Check-Out</label>
+            <p id="summaryCheckout">—</p>
+          </div>
+        </div>
+
+        <div class="summary-pricing">
+          <div class="summary-price-row">
+            <span id="summaryNights">Room total</span>
+            <span id="summaryRoomTotal">—</span>
+          </div>
+          <div class="summary-price-row">
+            <span>Taxes (18%)</span>
+            <span id="summaryTax">—</span>
+          </div>
+          <div class="summary-price-row total">
+            <span>Total Amount</span>
+            <span id="summaryTotal">—</span>
+          </div>
+        </div>
+
+        <div class="summary-action">
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray-600);">
+              <i class="fas fa-check-circle" style="color:var(--success);"></i> Free cancellation up to 24 hrs before check-in
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray-600);">
+              <i class="fas fa-check-circle" style="color:var(--success);"></i> Instant confirmation by email
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray-600);">
+              <i class="fas fa-check-circle" style="color:var(--success);"></i> Best price guaranteed
+            </div>
+          </div>
+          <a href="rooms.html" class="btn btn-outline btn-full">
+            <i class="fas fa-edit"></i> Change Room
+          </a>
+          <p class="summary-disclaimer">
+            <i class="fas fa-lock"></i> Your personal information is encrypted and secure.
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:20px">
+          <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+          <div class="nav-logo-text">
+            <span class="hotel-name">Hotel Shiddharth</span>
+            <span class="hotel-tagline">Luxury & Comfort</span>
+          </div>
+        </div>
+        <p>Experience the pinnacle of luxury hospitality at Hotel Shiddharth.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+          <li><a href="rooms.html"><i class="fas fa-chevron-right"></i>Our Rooms</a></li>
+          <li><a href="booking.html"><i class="fas fa-chevron-right"></i>Booking</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i>Login / Signup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Cancellation Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone"></i></div>
+          <p><strong>Phone</strong>+91 98765 43210</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope"></i></div>
+          <p><strong>Email</strong>stay@hotelshiddharth.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hotel Shiddharth. All rights reserved.</p>
+      <p class="made-by">Made by <span>Dhyan Thakar</span></p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

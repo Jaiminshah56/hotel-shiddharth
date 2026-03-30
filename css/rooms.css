@@ -1,0 +1,343 @@
+/* ============================================================
+   Rooms Page Styles
+   ============================================================ */
+
+.rooms-page {
+  padding: 60px 5%;
+}
+
+/* Filter Sidebar */
+.rooms-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.filter-sidebar {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: calc(var(--nav-height) + 20px);
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--gray-200);
+}
+
+.filter-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-header h3 i {
+  color: var(--accent);
+}
+
+.filter-reset {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-reset:hover {
+  color: var(--accent-dark);
+}
+
+.filter-group {
+  margin-bottom: 28px;
+}
+
+.filter-group-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+}
+
+/* Room Type Checkboxes */
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  transition: var(--transition);
+}
+
+.filter-checkbox:hover {
+  color: var(--gray-800);
+}
+
+.filter-checkbox input[type="checkbox"] {
+  display: none;
+}
+
+.filter-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--gray-200);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.filter-checkbox input:checked+.filter-checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.filter-checkbox-box i {
+  font-size: 0.6rem;
+  color: var(--white);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.filter-checkbox input:checked+.filter-checkbox-box i {
+  opacity: 1;
+}
+
+/* Price Slider */
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--gray-600);
+  margin-bottom: 12px;
+}
+
+.price-range-labels span {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--gray-200);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.4);
+  transition: var(--transition);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Stars Filter */
+.star-filter {
+  display: flex;
+  gap: 4px;
+}
+
+.star-btn {
+  font-size: 1.1rem;
+  color: var(--gray-200);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.star-btn:hover,
+.star-btn.active {
+  color: var(--accent);
+}
+
+/* Rooms Main Content */
+.rooms-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rooms-count {
+  font-size: 0.88rem;
+  color: var(--gray-600);
+}
+
+.rooms-count strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.rooms-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rooms-sort label {
+  font-size: 0.83rem;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+
+.sort-select {
+  padding: 8px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--gray-800);
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+}
+
+.sort-select:focus {
+  border-color: var(--accent);
+}
+
+/* View Toggle */
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--gray-100);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.view-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  transition: var(--transition);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.view-btn.active {
+  background: var(--white);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* List View */
+.rooms-grid.list-view {
+  grid-template-columns: 1fr;
+}
+
+.rooms-grid.list-view .room-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.rooms-grid.list-view .room-card-image {
+  height: 100%;
+  min-height: 220px;
+}
+
+/* No results */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--gray-400);
+}
+
+.no-results i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.no-results h3 {
+  font-size: 1.2rem;
+  color: var(--gray-600);
+  margin-bottom: 8px;
+}
+
+.no-results p {
+  font-size: 0.88rem;
+}
+
+/* Mobile Filter Toggle */
+.filter-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .rooms-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-sidebar {
+    position: static;
+    display: none;
+  }
+
+  .filter-sidebar.open {
+    display: block;
+  }
+
+  .filter-toggle-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .rooms-grid.list-view {
+    grid-template-columns: 1fr;
+  }
+
+  .rooms-grid.list-view .room-card {
+    grid-template-columns: 1fr;
+  }
+
+  .rooms-grid.list-view .room-card-image {
+    height: 220px;
+  }
+}

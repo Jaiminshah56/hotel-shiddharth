@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Details | Hotel Shiddharth</title>
+  <meta name="description" content="View detailed information, gallery, and amenities for our rooms at Hotel Shiddharth.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/room-details.css">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">Hotel <span>Shiddharth</span></div>
+    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar solid" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+      <div class="nav-logo-text">
+        <span class="hotel-name">Hotel Shiddharth</span>
+        <span class="hotel-tagline">Luxury & Comfort</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html" class="active">Rooms</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="login.html" class="nav-cta"><i class="fas fa-user"></i> Login</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <p class="page-header-tag">Room Detail</p>
+      <h1 class="page-header-title" id="pageTitle">Room Details</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="rooms.html">Rooms</a>
+        <i class="fas fa-chevron-right"></i>
+        <span id="breadcrumbRoom">Room</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Details -->
+  <main class="room-details-page">
+    <div class="room-details-layout">
+
+      <!-- Left: Gallery + Info -->
+      <div>
+        <!-- Gallery -->
+        <div class="room-gallery">
+          <div class="gallery-main">
+            <img id="galleryMain" src="" alt="Room">
+            <div class="gallery-nav">
+              <button class="gallery-nav-btn" id="galleryPrev"><i class="fas fa-chevron-left"></i></button>
+              <button class="gallery-nav-btn" id="galleryNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="gallery-thumbs" id="galleryThumbs"></div>
+        </div>
+
+        <!-- Room Info Header -->
+        <div class="room-info-header">
+          <div class="room-info-tags">
+            <span class="tag-pill type" id="roomTypeTag">Room Type</span>
+            <span class="tag-pill" id="roomStatusTag">Available</span>
+          </div>
+          <h2 class="room-detail-title" id="roomDetailTitle">Room Name</h2>
+          <div class="room-rating" id="roomRating"></div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="amenities-section">
+          <h3><i class="fas fa-star" style="color:var(--accent);font-size:0.9rem;"></i> Room Amenities</h3>
+          <div class="amenities-grid" id="amenitiesGrid"></div>
+        </div>
+
+        <!-- Description -->
+        <div class="room-desc-section">
+          <h3>About This Room</h3>
+          <p id="roomDescription"></p>
+          <p style="margin-top:8px;">
+            Our team ensures every aspect of your stay is perfect — from the freshly pressed linens to
+            the carefully curated room service menu. This room is a sanctuary designed for your complete comfort and relaxation.
+          </p>
+        </div>
+
+        <!-- Policies -->
+        <div class="room-desc-section" style="background:var(--gray-100);padding:20px;border-radius:12px;">
+          <h3 style="margin-bottom:14px;"><i class="fas fa-info-circle" style="color:var(--accent);margin-right:8px;font-size:0.9rem;"></i>Room Policies</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-clock" style="color:var(--accent);"></i> Check-in from 2:00 PM
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-clock" style="color:var(--accent);"></i> Check-out by 11:00 AM
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-ban" style="color:var(--danger);"></i> No Smoking
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-paw" style="color:var(--accent);"></i> Pets on Request
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-child" style="color:var(--accent);"></i> Children Welcome
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--gray-600);">
+              <i class="fas fa-sync" style="color:var(--success);"></i> Free Cancellation 24hr
+            </div>
+          </div>
+        </div>
+
+        <!-- Wishlist Action -->
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-outline" id="wishlistBtn">
+            <i class="far fa-heart"></i> Save to Wishlist
+          </button>
+          <a href="rooms.html" class="btn btn-dark">
+            <i class="fas fa-arrow-left"></i> Back to Rooms
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Booking Sidebar -->
+      <aside class="booking-sidebar">
+        <div class="sidebar-price-header">
+          <div class="sidebar-price" id="sidebarPrice">₹5,499</div>
+          <p class="sidebar-price-label">per night + taxes</p>
+        </div>
+
+        <div class="sidebar-body">
+          <div class="sidebar-date-row">
+            <div class="sidebar-date">
+              <label><i class="fas fa-calendar-check" style="color:var(--accent);margin-right:4px;font-size:0.65rem;"></i>Check-In</label>
+              <input type="date" id="sidebarCheckin">
+            </div>
+            <div class="sidebar-date">
+              <label><i class="fas fa-calendar-times" style="color:var(--accent);margin-right:4px;font-size:0.65rem;"></i>Check-Out</label>
+              <input type="date" id="sidebarCheckout">
+            </div>
+          </div>
+
+          <div class="sidebar-guests">
+            <label>Guests</label>
+            <div class="guests-counter">
+              <button class="guest-btn" id="guestMinus"><i class="fas fa-minus"></i></button>
+              <span class="guests-count" id="guestCount">1</span>
+              <button class="guest-btn" id="guestPlus"><i class="fas fa-plus"></i></button>
+              <span style="font-size:0.8rem;color:var(--gray-400);">Guest(s)</span>
+            </div>
+          </div>
+
+          <div class="sidebar-price-breakdown">
+            <div class="price-row">
+              <span id="nightsLabel">₹5,499 × 1 night</span>
+              <span id="roomCost">₹5,499</span>
+            </div>
+            <div class="price-row">
+              <span>Taxes & Fees (18%)</span>
+              <span id="taxCost">₹990</span>
+            </div>
+            <div class="price-row" style="font-weight:700;color:var(--gray-800);border-top:1px solid var(--gray-200);padding-top:8px;margin-top:8px;">
+              <span>Total</span>
+              <span id="totalCost" style="color:var(--accent);">₹6,489</span>
+            </div>
+          </div>
+
+          <div class="sidebar-highlights">
+            <div class="highlight-item"><i class="fas fa-check-circle"></i> Free cancellation</div>
+            <div class="highlight-item"><i class="fas fa-check-circle"></i> Instant confirmation</div>
+            <div class="highlight-item"><i class="fas fa-check-circle"></i> Best price guaranteed</div>
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="bookNowBtn">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </button>
+
+          <p style="text-align:center;font-size:0.75rem;color:var(--gray-400);margin-top:12px;">
+            <i class="fas fa-lock" style="color:var(--success);margin-right:4px;"></i>
+            Secure & Encrypted Booking
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Similar Rooms -->
+  <section class="similar-rooms">
+    <div class="section-header reveal">
+      <p class="section-tag">More Options</p>
+      <h2 class="section-title">You May Also Like</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="similar-rooms-grid" id="similarRoomsGrid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:20px">
+          <div class="nav-logo-icon"><i class="fas fa-hotel"></i></div>
+          <div class="nav-logo-text">
+            <span class="hotel-name">Hotel Shiddharth</span>
+            <span class="hotel-tagline">Luxury & Comfort</span>
+          </div>
+        </div>
+        <p>Experience the pinnacle of luxury hospitality at Hotel Shiddharth.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i>Home</a></li>
+          <li><a href="rooms.html"><i class="fas fa-chevron-right"></i>Our Rooms</a></li>
+          <li><a href="booking.html"><i class="fas fa-chevron-right"></i>Booking</a></li>
+          <li><a href="login.html"><i class="fas fa-chevron-right"></i>Login / Signup</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Cancellation Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <p><strong>Address</strong>MG Road, Rajkot, Gujarat 360001</p>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-phone"></i></div>
+          <p><strong>Phone</strong>+91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hotel Shiddharth. All rights reserved.</p>
+      <p class="made-by">Made by <span>Dhyan Thakar</span></p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/room-details.js"></script>
+</body>
+</html>
