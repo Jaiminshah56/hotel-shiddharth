@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <link rel="stylesheet" href="cursor.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Your Stay | Hotel Shiddharth</title>
-  <meta name="description" content="Complete your booking at Hotel Shiddharth. Fill in your details and confirm your luxury stay.">
+  <meta name="description"
+    content="Complete your booking at Hotel Shiddharth. Fill in your details and confirm your luxury stay.">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/booking.css">
 </head>
+
 <body>
 
   <!-- Page Loader -->
   <div class="page-loader" id="pageLoader">
     <div class="loader-logo">Hotel <span>Shiddharth</span></div>
-    <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+    <div class="loader-bar">
+      <div class="loader-bar-inner"></div>
+    </div>
   </div>
 
   <!-- Navbar -->
@@ -117,14 +123,16 @@
                   <label for="firstName">First Name *</label>
                   <div class="input-wrapper">
                     <i class="fas fa-user input-icon"></i>
-                    <input type="text" id="firstName" class="form-input icon-left" placeholder="Enter first name" required>
+                    <input type="text" id="firstName" class="form-input icon-left" placeholder="Enter first name"
+                      required>
                   </div>
                 </div>
                 <div class="form-group">
                   <label for="lastName">Last Name *</label>
                   <div class="input-wrapper">
                     <i class="fas fa-user input-icon"></i>
-                    <input type="text" id="lastName" class="form-input icon-left" placeholder="Enter last name" required>
+                    <input type="text" id="lastName" class="form-input icon-left" placeholder="Enter last name"
+                      required>
                   </div>
                 </div>
               </div>
@@ -176,17 +184,20 @@
               </h3>
               <div class="date-row">
                 <div class="form-group">
-                  <label for="checkinDate"><i class="fas fa-calendar-check" style="color:var(--accent);margin-right:4px;"></i>Check-In Date *</label>
+                  <label for="checkinDate"><i class="fas fa-calendar-check"
+                      style="color:var(--accent);margin-right:4px;"></i>Check-In Date *</label>
                   <input type="date" id="checkinDate" class="form-input" required>
                 </div>
                 <div class="form-group">
-                  <label for="checkoutDate"><i class="fas fa-calendar-times" style="color:var(--accent);margin-right:4px;"></i>Check-Out Date *</label>
+                  <label for="checkoutDate"><i class="fas fa-calendar-times"
+                      style="color:var(--accent);margin-right:4px;"></i>Check-Out Date *</label>
                   <input type="date" id="checkoutDate" class="form-input" required>
                 </div>
               </div>
               <div class="form-group">
                 <label for="specialRequests">Special Requests (optional)</label>
-                <textarea id="specialRequests" class="form-textarea" placeholder="E.g., early check-in, room on higher floor, anniversary decoration, dietary requirements..."></textarea>
+                <textarea id="specialRequests" class="form-textarea"
+                  placeholder="E.g., early check-in, room on higher floor, anniversary decoration, dietary requirements..."></textarea>
               </div>
             </div>
 
@@ -221,7 +232,8 @@
               </div>
 
               <!-- Disclaimer -->
-              <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;">
+              <div
+                style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:24px;">
                 <i class="fas fa-shield-alt" style="color:var(--accent);margin-top:2px;"></i>
                 <p style="font-size:0.82rem;color:var(--gray-600);line-height:1.6;">
                   This is a <strong>demo booking system</strong>. No real payment will be processed.
@@ -248,7 +260,8 @@
 
         <div class="summary-room-card">
           <div class="summary-room-img">
-            <img id="summaryRoomImg" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=200&q=80" alt="Room">
+            <img id="summaryRoomImg" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=200&q=80"
+              alt="Room">
           </div>
           <div>
             <p class="summary-room-type" id="summaryRoomType">Deluxe Room</p>
@@ -289,7 +302,8 @@
         <div class="summary-action">
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
             <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray-600);">
-              <i class="fas fa-check-circle" style="color:var(--success);"></i> Free cancellation up to 24 hrs before check-in
+              <i class="fas fa-check-circle" style="color:var(--success);"></i> Free cancellation up to 24 hrs before
+              check-in
             </div>
             <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--gray-600);">
               <i class="fas fa-check-circle" style="color:var(--success);"></i> Instant confirmation by email
@@ -367,5 +381,7 @@
 
   <script src="js/main.js"></script>
   <script src="js/booking.js"></script>
+  <script src="cursor.js"></script>
 </body>
+
 </html>
